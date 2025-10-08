@@ -79,11 +79,10 @@ bash ./scripts/test.sh
 
 | Backbone | Checkpoint |
 |------------|------------|
-| PSScreen-ResNet-101 | [Download](https://unioulu-my.sharepoint.com/:u:/g/personal/bzheng24_univ_yo_oulu_fi/EUZNyL4tteZGpmbtQ3kuvQQBbz_J4R2rEBt_mSWwahD5ew?e=3QKkeR) |
-| PSScreen-ConvNeXt-T | [Download](https://unioulu-my.sharepoint.com/:u:/g/personal/bzheng24_univ_yo_oulu_fi/ESnMg3AYovpOllNEvtpp-z4Bo4YvQZi6j1BbNr8xxbAvPw?e=BREY9Y) |
-| PSScreen-ConvNeXt V2-T  | [Download](https://unioulu-my.sharepoint.com/:u:/g/personal/bzheng24_univ_yo_oulu_fi/EZJRJ9kP3OREsD_uN8E0QScBFTO0p_OdT_Nv-qs2Oq4stQ?e=VEQggH) |
-| PSScreen-Swin-T   | [Download](https://unioulu-my.sharepoint.com/:u:/g/personal/bzheng24_univ_yo_oulu_fi/EfkUiHIWNoNNuOAsWqgZlMEB0e1eo2swnr8s7QIyZIdC-g?e=GmvWFp) |
-| PSScreen-VMamba-T   | [Download](https://unioulu-my.sharepoint.com/:u:/g/personal/bzheng24_univ_yo_oulu_fi/EVWdTzbSL-5Mr8kx8lRPzmEBaIFaF4GE8pKQK2ozq4ndYQ?e=nqABEo) |
+| PSScreen-ResNet-101 | [Download](https://unioulu-my.sharepoint.com/:f:/g/personal/bzheng24_univ_yo_oulu_fi/EgIPqA8m1xVLmcBtxzSzt9MBt_K9b9_155oIiExThg0RCg?e=DVyGKc) |
+| PSScreen-ConvNeXt V2-T  | [Download](https://unioulu-my.sharepoint.com/:f:/g/personal/bzheng24_univ_yo_oulu_fi/EqLkDv4ZC61Mq8HG4tSH5m8BI8hCVEmKFDuvTik149xN_A?e=efgQTd) |
+| PSScreen-Swin-T   | [Download](https://unioulu-my.sharepoint.com/:f:/g/personal/bzheng24_univ_yo_oulu_fi/Ern7IlBeLGNDrW6erXZlousBj-bfXMrITmxs6R89dq-MPQ?e=SKz58U) |
+| PSScreen-VMamba-T   | [Download](https://unioulu-my.sharepoint.com/:f:/g/personal/bzheng24_univ_yo_oulu_fi/Eq2ETpz3nTxBqumA20tUvKgBZC6JLJ-9nXTPEjHojrcw5Q?e=fISN5C) |
 
 ## Acknowledgements
 This project builds upon the open-source repository [PSScreen](https://github.com/boyiZheng99/PSScreen). 
