@@ -15,7 +15,7 @@ This repository is the official implementation of paper: PSScreen V2: Partially 
 ## Preliminary
 
 - Create several folders (`scripts/exp/log`, `scripts/exp/code`, `scripts/exp/checkpoint`) to record experiment details.
-- Create a folder named `pretrained_model` under the `PSScreen`, and place the [pretrained weights of the ResNet-101](https://unioulu-my.sharepoint.com/:u:/g/personal/bzheng24_univ_yo_oulu_fi/EX8_ALmVwYhDqkrL5XOygBwB7vuvxbfONCTuqccne-77jw?e=TEXuNf) inside it.
+- Create a folder named `pretrained_model` under the `PSScreen_V2`, and place the [pretrained weights of the ResNet-101](https://unioulu-my.sharepoint.com/:u:/g/personal/bzheng24_univ_yo_oulu_fi/EX8_ALmVwYhDqkrL5XOygBwB7vuvxbfONCTuqccne-77jw?e=TEXuNf) inside it.
 
 ## Dataset Preparations
 
@@ -79,10 +79,10 @@ bash ./scripts/test.sh
 
 | Backbone | Checkpoint |
 |------------|------------|
-| PSScreen-ResNet-101 | [Download](https://unioulu-my.sharepoint.com/:f:/g/personal/bzheng24_univ_yo_oulu_fi/EgIPqA8m1xVLmcBtxzSzt9MBt_K9b9_155oIiExThg0RCg?e=DVyGKc) |
-| PSScreen-ConvNeXt V2-T  | [Download](https://unioulu-my.sharepoint.com/:f:/g/personal/bzheng24_univ_yo_oulu_fi/EqLkDv4ZC61Mq8HG4tSH5m8BI8hCVEmKFDuvTik149xN_A?e=efgQTd) |
-| PSScreen-Swin-T   | [Download](https://unioulu-my.sharepoint.com/:f:/g/personal/bzheng24_univ_yo_oulu_fi/Ern7IlBeLGNDrW6erXZlousBj-bfXMrITmxs6R89dq-MPQ?e=SKz58U) |
-| PSScreen-VMamba-T   | [Download](https://unioulu-my.sharepoint.com/:f:/g/personal/bzheng24_univ_yo_oulu_fi/Eq2ETpz3nTxBqumA20tUvKgBZC6JLJ-9nXTPEjHojrcw5Q?e=fISN5C) |
+| PSScreen V2-ResNet-101 | [Download](https://unioulu-my.sharepoint.com/:f:/g/personal/bzheng24_univ_yo_oulu_fi/EgIPqA8m1xVLmcBtxzSzt9MBt_K9b9_155oIiExThg0RCg?e=DVyGKc) |
+| PSScreen V2-ConvNeXt V2-T  | [Download](https://unioulu-my.sharepoint.com/:f:/g/personal/bzheng24_univ_yo_oulu_fi/EqLkDv4ZC61Mq8HG4tSH5m8BI8hCVEmKFDuvTik149xN_A?e=efgQTd) |
+| PSScreen V2-Swin-T   | [Download](https://unioulu-my.sharepoint.com/:f:/g/personal/bzheng24_univ_yo_oulu_fi/Ern7IlBeLGNDrW6erXZlousBj-bfXMrITmxs6R89dq-MPQ?e=SKz58U) |
+| PSScreen V2-VMamba-T   | [Download](https://unioulu-my.sharepoint.com/:f:/g/personal/bzheng24_univ_yo_oulu_fi/Eq2ETpz3nTxBqumA20tUvKgBZC6JLJ-9nXTPEjHojrcw5Q?e=fISN5C) |
 
 ## Acknowledgements
 This project builds upon the open-source repository [PSScreen](https://github.com/boyiZheng99/PSScreen). 
