@@ -88,21 +88,21 @@ def main(world_size, rank):
         logger.info("==> Done!\n")
 
     criterion = {
-                 'BCELoss': Partial_BCELoss(reduce=True, size_average=True).cuda(),
-                 'KLloss': Partial_KLDivergenceLoss().cuda(),
-                 'MMD_Loss': MMDLoss().cuda()
+                 'BCELoss': Partial_BCELoss(reduce=True, size_average=True).cuda(), #partial BCELoss for supervision on known classes and pseudo label supervision
+                 'KLloss': Partial_KLDivergenceLoss().cuda(), #consistency loss between the preds of the known classes
+                 'MMD_Loss': MMDLoss().cuda() #consistency loss between the disease-aware features 
                  }
 
 
     optimizer = torch.optim.AdamW((param for name, param in model.named_parameters() if ('dsu' not in name)),
-                                    lr=args.lr, weight_decay=args.weightDecay)
+                                    lr=args.lr, weight_decay=args.weightDecay)  #Optimizer for image encoder, semantic decoupling, and classifier
 
     dsu_params = [param for name, param in model.named_parameters() if 'dsu' in name]
 
     if not (len(dsu_params) == 0):
         optimizer_dsu = torch.optim.AdamW((param for name, param in model.named_parameters() if ('dsu' in name )),
                                         lr=1e-5,
-                                        )
+                                        )  #Optimzer for Sigma_mu and Sigma_sigma
     else:
         optimizer_dsu = None
 
@@ -162,7 +162,7 @@ def main(world_size, rank):
 
 def Train(train_loader, verbose, model, criterion, optimizer, optimizer_dsu, args, scheduler,epoch):
 
-    loss, loss1, loss1aug, loss2, loss2drop, loss3, loss4, loss5, loss_dis, loss6, lossMMD = AverageMeter(), AverageMeter(), AverageMeter(),AverageMeter(), AverageMeter(), AverageMeter(), AverageMeter(), AverageMeter(), AverageMeter(), AverageMeter(), AverageMeter()
+    loss, L_known_T, L_known_S2, L_unknown_S1, L_unknown_S2, L_KL, L_MMD, L_adv = AverageMeter(), AverageMeter(), AverageMeter(),AverageMeter(), AverageMeter(), AverageMeter(), AverageMeter(), AverageMeter()
     batch_time, data_time = AverageMeter(), AverageMeter()
 
     if verbose:
@@ -185,38 +185,38 @@ def Train(train_loader, verbose, model, criterion, optimizer, optimizer_dsu, arg
         model.train()
         if args.gen_psl: 
             if epoch>=args.gen_psl_epoch:
-                output_1, output_2, output_drop_1, output_drop_2, pseudolabel_1, pseudolabel_2,  semanticFeature_1, semanticFeature_2= model(input,target)
+                y_hat, y_bar, y_tilde, y_psd, f, f_bar = model(input,target)
             else:
-                output_1, output_2, output_drop_1, output_drop_2, semanticFeature_1, semanticFeature_2 = model(input)
-                pseudolabel_1, pseudolabel_2 = None, None
+                y_hat, y_bar, y_tilde, f, f_bar = model(input)
+                y_psd = None
 
         else:
-            output_1, output_2, output_drop_1, output_drop_2, semanticFeature_1, semanticFeature_2 = model(input)
-            pseudolabel_1, pseudolabel_2 = None, None
+            y_hat, y_bar, y_tilde, f, f_bar = model(input)
+            y_psd = None
             
-        loss1_ = criterion['BCELoss'](output_1, target)
-        loss1_aug = criterion['BCELoss'](output_2, target)  #Compute partial BCELoss on known classes for Teacher and Student2 branch
+        loss_known_T = criterion['BCELoss'](y_hat, target)
+        loss_known_S2 = criterion['BCELoss'](y_bar, target)  #Compute partial BCELoss on known classes for Teacher and Student2 branch
 
-        if pseudolabel_1 is not None and pseudolabel_2 is not None:
-            loss2_ = args.lam * criterion['BCELoss'](output_2, pseudolabel_1.detach())
-            loss2_drop = args.lam * criterion['BCELoss'](output_drop_1, pseudolabel_1.detach())  #Compute pseudo supervision loss for Student1 and Student2 branches
+        if y_psd is not None:
+            loss_unknown_S2 = args.lam * criterion['BCELoss'](y_bar, y_psd.detach())
+            loss_unknown_S1  = args.lam * criterion['BCELoss'](y_tilde, y_psd.detach())  #Compute pseudo supervision loss for Student1 and Student2 branches
         else:
-            loss2_ = 0*loss1_
-            loss2_drop = 0*loss1_
+            loss_unknown_S2 = 0*loss_known_T
+            loss_unknown_S1 = 0*loss_known_T
 
-        loss3_ = criterion['KLloss'](output_2, output_1, target)  #Computer KL loss for known classes between Teacher and Student2 branches
-        lossMMD_ =criterion['MMD_Loss'](semanticFeature_1,semanticFeature_2)  #Computer MMD loss for disease-aware vectors
-        loss_ = loss1_ + loss2_ + loss3_ + loss1_aug+ loss2_drop+ 0.05 * lossMMD_
+        loss_KL = criterion['KLloss'](y_bar, y_hat, target)  #Computer KL loss for known classes between Teacher and Student2 branches
+        loss_MMD =criterion['MMD_Loss'](f,f_bar)  #Computer MMD loss for disease-aware vectors
+        loss_ = loss_known_T + loss_known_S2 +  loss_unknown_S1 + loss_unknown_S2  + loss_KL + 0.05 * loss_MMD
 
 
 
         loss.update(loss_.item(), input.size(0))
-        loss1.update(loss1_.item(),input.size(0))
-        loss1aug.update(loss1_aug.item(),input.size(0))
-        loss2drop.update(loss2_drop.item(),input.size(0))
-        loss2.update(loss2_.item(),input.size(0))
-        loss3.update(loss3_.item(),input.size(0))
-        lossMMD.update(lossMMD_.item(),input.size(0))
+        L_known_T.update(loss_known_T .item(),input.size(0))
+        L_known_S2.update(loss_known_S2.item(),input.size(0))
+        L_unknown_S1.update(loss_unknown_S1.item(),input.size(0))
+        L_unknown_S2.update(loss_unknown_S2.item(),input.size(0))
+        L_KL.update(loss_KL.item(),input.size(0))
+        L_MMD.update(loss_MMD.item(),input.size(0))
         # Backward
         loss_.backward()
         optimizer.step()
@@ -234,27 +234,27 @@ def Train(train_loader, verbose, model, criterion, optimizer, optimizer_dsu, arg
         if args.max_min:  # if iterative max-min optimization, conduct maximization process
             if args.gen_psl: 
                 if epoch>=args.gen_psl_epoch:
-                    output_1, output_2, output_drop_1, output_drop_2, pseudolabel_1, pseudolabel_2, semanticFeature_1, semanticFeature_2= model(input,target)
+                    y_hat, y_bar, y_tilde, y_psd, f, f_bar= model(input,target)
                 else:
-                    output_1, output_2, output_drop_1, output_drop_2, semanticFeature_1, semanticFeature_2 = model(input)
-                    pseudolabel_1, pseudolabel_2 = None, None
+                    y_hat, y_bar, y_tilde, f, f_bar = model(input)
+                    y_psd = None
 
             else:
-                output_1, output_2, output_drop_1, output_drop_2, semanticFeature_1, semanticFeature_2 = model(input)
-                pseudolabel_1, pseudolabel_2 = None, None
+                y_hat, y_bar, y_tilde, f, f_bar = model(input)
+                y_psd = None
 
-            loss4_ = criterion['BCELoss'](output_2, target)
+            loss_adv = criterion['BCELoss'](y_bar, target)
 
-            loss_adv = loss4_
+     
             loss_adv.backward()
             optimizer_dsu.step()
             optimizer_dsu.zero_grad()
 
         else:
-            loss4_ = 0*loss1_
+            loss_adv  = 0 * loss_known_T
 
 
-        loss4.update(loss4_.item(), input.size(0))
+        L_adv.update(loss_adv.item(), input.size(0))
 
         # Log time of batch
         batch_time.update(time.time() - end)
@@ -263,10 +263,10 @@ def Train(train_loader, verbose, model, criterion, optimizer, optimizer_dsu, arg
         if verbose: 
             if batchIndex % args.printFreq == 0:
                 logger.info('[Train] [Epoch {0}]: [{1}/{2}] Batch Time {batch_time.avg:.3f} Data Time {data_time.avg:.3f} Learn Rate {lr:.6f}\n'
-                            '\t\t\t\t\toverall Loss {loss.avg:.4f} ori BCE Loss {loss1.avg:.4f} aug BCE Loss {loss1aug.avg:.4f} PSL Loss {loss2.avg:.8f} drop PSL Loss {loss2drop.avg:.8f} SD Loss {loss3.avg:.8f} MMD Loss{lossMMD.avg:.8f}\n' 
-                            '\t\t\t\t\tadv BCE Loss {loss4.avg:.8f}'.format(
+                            '\t\t\t\t\toverall Loss {loss.avg:.4f} L_known_T {L_known_T.avg:.4f} L_known_S2 {L_known_S2.avg:.4f} L_unknown_S1 {L_unknown_S1.avg:.8f} L_unknown_S2 {L_unknown_S2.avg:.8f} L_KL {L_KL.avg:.8f} L_MMD {L_MMD.avg:.8f}\n' 
+                            '\t\t\t\t\tadv L_adv {L_adv.avg:.8f}'.format(
                             epoch, batchIndex, len(train_loader), batch_time=batch_time, data_time=data_time, lr=optimizer.param_groups[0]['lr'],
-                            loss=loss, loss1=loss1, loss1aug=loss1aug, loss2=loss2, loss2drop=loss2drop, loss3=loss3, loss4=loss4, lossMMD = lossMMD))
+                            loss=loss, L_known_T = L_known_T, L_known_S2 = L_known_S2, L_unknown_S1 = L_unknown_S1, L_unknown_S2 = L_unknown_S2, L_KL = L_KL, L_MMD = L_MMD, L_adv = L_adv))
                 sys.stdout.flush()
     
         if batchIndex==len(train_loader):

@@ -45,26 +45,25 @@ class PSScreen_v2(nn.Module):
 
     def forward(self, input, target=None):
 
-        
-        featureMap, featureMap_D = self.backbone(input, False)  # original features
-        result, semanticFeature = self.process_feature_map(featureMap)
+        F, F_tilde = self.backbone(input, False)  # original features
+        y_hat, f = self.process_feature_map(F)
 
         if (not self.training):
-            return result
+            return y_hat
 
-        result_D, semanticFeature_D = self.process_feature_map(featureMap_D)
-        featureMap_aug, featureMap_aug_D = self.backbone(input)  # augmented features
+        y_tilde, f_tilde = self.process_feature_map(F_tilde)
 
-        result_aug, semanticFeature_aug = self.process_feature_map(featureMap_aug)  #predictions and disease-aware vectors
-        result_aug_D, semanticFeature_aug_D = self.process_feature_map(featureMap_aug_D)
+        F_bar, _ = self.backbone(input)  # augmented features
+        y_bar, f_bar = self.process_feature_map(F_bar)  #predictions and disease-aware vectors
+
 
         if target is None:
-            return result, result_aug, result_D, result_aug_D,  semanticFeature, semanticFeature_aug
+            return y_hat, y_bar, y_tilde, f, f_bar
         
-        pseudolabel = self.cal_pseudolabel(target,result)    #generate pseudo labels
-        pseudolabel_aug = self.cal_pseudolabel(target,result_aug)
+        y_psd = self.cal_pseudolabel(target,y_hat)    #generate pseudo labels
 
-        return result, result_aug,  result_D, result_aug_D, pseudolabel, pseudolabel_aug, semanticFeature, semanticFeature_aug
+
+        return y_hat, y_bar,  y_tilde, y_psd, f, f_bar
     
     
 
@@ -74,7 +73,7 @@ class PSScreen_v2(nn.Module):
             feature_map = self.changeChannel(feature_map)
         semantic_feature = self.SemanticDecoupling(feature_map, self.wordFeatures)[0]    #Semantic decoupling, shape is (batchSize, classNum, outputDim)
         outputSemantic = torch.tanh(self.fcSemantic(semantic_feature))                              
-        result = self.classifiers(outputSemantic)  
+        result = self.classifiers(outputSemantic)   #classify
         return result, semantic_feature
 
     def cal_pseudolabel(self,target,result):  #generate pseudo labels based on predictions and thresholds
