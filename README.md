@@ -85,7 +85,7 @@ bash ./scripts/test.sh
 | PSScreen V2-VMamba-T   | [Download](https://unioulu-my.sharepoint.com/:f:/g/personal/bzheng24_univ_yo_oulu_fi/Eq2ETpz3nTxBqumA20tUvKgBZC6JLJ-9nXTPEjHojrcw5Q?e=fISN5C) |
 
 ## Acknowledgements
-This project builds upon the open-source repository [PSScreen](https://github.com/boyiZheng99/PSScreen). 
+This project builds upon the open-source repository [SST](https://github.com/HCPLab-SYSU/HCP-MLR-PL). We thank the authors for their great work and for making the code publicly available. 
 
 ## Contact
 If you have any questions, please feel free to contact me (boyi.zheng@oulu.fi).
