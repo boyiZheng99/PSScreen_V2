@@ -79,7 +79,7 @@ bash ./scripts/test.sh
 
 | Backbone | Checkpoint |
 |------------|------------|
-| PSScreen V2-ResNet-101 | [Download](https://unioulu-my.sharepoint.com/:f:/g/personal/bzheng24_univ_yo_oulu_fi/EgIPqA8m1xVLmcBtxzSzt9MBt_K9b9_155oIiExThg0RCg?e=DVyGKc) |
+| PSScreen V2-ResNet-101 | [Download](https://unioulu-my.sharepoint.com/:f:/g/personal/bzheng24_univ_yo_oulu_fi/IgACD6gPJtcVS5nAbcc0s7fTATvJZbNK9orUrNYjqORdunE?e=uXA1TW) |
 | PSScreen V2-ConvNeXt V2-T  | [Download](https://unioulu-my.sharepoint.com/:f:/g/personal/bzheng24_univ_yo_oulu_fi/EqLkDv4ZC61Mq8HG4tSH5m8BI8hCVEmKFDuvTik149xN_A?e=efgQTd) |
 | PSScreen V2-Swin-T   | [Download](https://unioulu-my.sharepoint.com/:f:/g/personal/bzheng24_univ_yo_oulu_fi/Ern7IlBeLGNDrW6erXZlousBj-bfXMrITmxs6R89dq-MPQ?e=SKz58U) |
 | PSScreen V2-VMamba-T   | [Download](https://unioulu-my.sharepoint.com/:f:/g/personal/bzheng24_univ_yo_oulu_fi/Eq2ETpz3nTxBqumA20tUvKgBZC6JLJ-9nXTPEjHojrcw5Q?e=fISN5C) |
