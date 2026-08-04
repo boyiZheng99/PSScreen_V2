@@ -81,7 +81,7 @@ The checkpoints for all four backbone architectures (ResNet-101,
 ConvNeXt V2-T, Swin-T, and VMamba-T) are packaged together and can
 be downloaded from the following link:
 
-[Download all PSScreen V2 checkpoints]((https://drive.google.com/file/d/1jy_JNqshoerLlz5vCbQKBmbKomFLLAOh/view?usp=drive_link))
+[Download all PSScreen V2 checkpoints](https://drive.google.com/file/d/1jy_JNqshoerLlz5vCbQKBmbKomFLLAOh/view?usp=drive_link)
 
 ## Acknowledgements
 This project builds upon the open-source repository [SST](https://github.com/HCPLab-SYSU/HCP-MLR-PL). We thank the authors for their great work and for making the code publicly available. 
