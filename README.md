@@ -77,12 +77,11 @@ bash ./scripts/test.sh
 
 ## Model Checkpoints
 
-| Backbone | Checkpoint |
-|------------|------------|
-| PSScreen V2-ResNet-101 | [Download](https://unioulu-my.sharepoint.com/:f:/g/personal/bzheng24_univ_yo_oulu_fi/IgACD6gPJtcVS5nAbcc0s7fTATvJZbNK9orUrNYjqORdunE?e=uXA1TW) |
-| PSScreen V2-ConvNeXt V2-T  | [Download](https://unioulu-my.sharepoint.com/:f:/g/personal/bzheng24_univ_yo_oulu_fi/EqLkDv4ZC61Mq8HG4tSH5m8BI8hCVEmKFDuvTik149xN_A?e=efgQTd) |
-| PSScreen V2-Swin-T   | [Download](https://unioulu-my.sharepoint.com/:f:/g/personal/bzheng24_univ_yo_oulu_fi/Ern7IlBeLGNDrW6erXZlousBj-bfXMrITmxs6R89dq-MPQ?e=SKz58U) |
-| PSScreen V2-VMamba-T   | [Download](https://unioulu-my.sharepoint.com/:f:/g/personal/bzheng24_univ_yo_oulu_fi/Eq2ETpz3nTxBqumA20tUvKgBZC6JLJ-9nXTPEjHojrcw5Q?e=fISN5C) |
+The checkpoints for all four backbone architectures (ResNet-101,
+ConvNeXt V2-T, Swin-T, and VMamba-T) are packaged together and can
+be downloaded from the following link:
+
+[Download all PSScreen V2 checkpoints]((https://drive.google.com/file/d/1jy_JNqshoerLlz5vCbQKBmbKomFLLAOh/view?usp=drive_link))
 
 ## Acknowledgements
 This project builds upon the open-source repository [SST](https://github.com/HCPLab-SYSU/HCP-MLR-PL). We thank the authors for their great work and for making the code publicly available. 
